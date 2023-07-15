@@ -1,0 +1,26 @@
+<div class="container">
+    <ul class="list-group" *ngIf="shoppingListItem.length > 0; else noItems">
+        <app-add-item></app-add-item>
+        <li *ngFor="let item of shoppingListItem" class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="col-sm-8">{{item.name}}</span>
+            <span class="col-sm-1">{{item.quantity}} {{item.unit}}</span>
+            <span class="col-sm-1">
+                <button type="button" class="btn btn-success m-sm-1" (click)="markDone($event)" data-toggle="tooltip" data-placement="top" title="Done">
+                   <i class="bi bi-check-circle"></i>
+                </button>
+                <button type="button" class="btn btn-danger m-sm-1" (click)="deleteItem(item)" data-toggle="tooltip" data-placement="top" title="Remove item">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </span>
+        </li>
+    </ul>
+</div>
+
+<ng-template #noItems>
+    <div class="row d-flex justify-content-between align-items-end">
+        <div class="col">
+            <app-add-item></app-add-item>
+        </div>
+        <div class="col">No item on shipping list! Add firs item using button 'Add new item'</div>
+    </div>
+</ng-template>
