@@ -1,0 +1,19 @@
+<div class="modal-header">
+    <h4 class="modal-title">Add new shopping item</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+</div>
+<div class="modal-body">
+    <div class="form-group">
+        <label for="itemName">Item name</label>
+        <input type="text" class="form-control" id="itemName" [(ngModel)]="itemName" placeholder="Item name">
+        <label for="quantity">Quantity</label>
+        <input type="number" min="1" max="1000" class="form-control" id="quantity" [(ngModel)]="quantity"
+               placeholder="Quantity">
+        <label for="unit">Unit</label>
+        <input type="text" class="form-control" id="unit" [(ngModel)]="unit" placeholder="Item unit">
+    </div>
+</div>
+<div class="modal-footer">
+    <button type="submit" class="btn btn-primary" (click)="addItem()">Submit</button>
+    <button type="button" class="btn btn-outline-dark" (click)="activeModal.close()">Close</button>
+</div>

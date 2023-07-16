@@ -1,0 +1,33 @@
+<div class="container">
+    <ul class="list-group" *ngIf="shoppingLists.length > 0; else noItems">
+        <app-add-shopping-list></app-add-shopping-list>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="col-sm-4">Name</span>
+            <span class="col-sm-1">Items Count</span>
+            <span class="col-sm-1">Created On</span>
+            <span class="col-sm-1">Actions</span>
+        </li>
+        <li *ngFor="let item of shoppingLists" class="list-group-item d-flex justify-content-between align-items-center">
+            <span class="col-sm-4">{{ item.name }}</span>
+            <span class="col-sm-1">{{ item.itemCount }}</span>
+            <span class="col-sm-1">{{ item.createdAt }}</span>
+            <span class="col-sm-1">
+                <button type="button" class="btn btn-success m-sm-1" data-toggle="tooltip" data-placement="top" title="Show List">
+                   <i class="bi bi-box-arrow-in-down-left"></i>
+                </button>
+                <button type="button" class="btn btn-danger m-sm-1" data-toggle="tooltip" data-placement="top" title="Delete">
+                    <i class="bi bi-trash"></i>
+                </button>
+            </span>
+        </li>
+    </ul>
+</div>
+
+<ng-template #noItems>
+    <div class="row d-flex justify-content-between align-items-center">
+        <div class="col">
+            <app-add-shopping-list></app-add-shopping-list>
+        </div>
+        <div class="col">No existing shopping list! Add first list using button 'Add new list'</div>
+    </div>
+</ng-template>
